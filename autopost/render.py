@@ -106,8 +106,15 @@ def text_amount(img):
         small = img.copy()
         small.thumbnail((1200, 1200))
         small.convert("L").save(f.name)
-        out = subprocess.run(["tesseract", f.name, "-", "--psm", "11"], capture_output=True, text=True).stdout
-    return sum(1 for w in out.split() if len(w) >= 3 and w.isalpha())
+        out = subprocess.run(["tesseract", f.name, "-", "--psm", "11", "tsv"],
+                             capture_output=True, text=True).stdout
+    count = 0
+    for row in out.splitlines()[1:]:
+        cols = row.split("\t")
+        # only confident, real-looking words (photo textures give low-confidence noise)
+        if len(cols) == 12 and cols[11].isalpha() and len(cols[11]) >= 3 and float(cols[10]) >= 75:
+            count += 1
+    return count
 
 
 def split_by_text(photos):
