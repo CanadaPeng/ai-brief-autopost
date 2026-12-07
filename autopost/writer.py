@@ -56,7 +56,9 @@ def _ask_cli(prompt, schema):
     ]
     proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
     if proc.returncode != 0:
-        raise RuntimeError(f"claude CLI failed (exit {proc.returncode}): {proc.stderr[-500:]}")
+        raise RuntimeError(
+            f"claude CLI failed (exit {proc.returncode}): {proc.stderr[-400:]} {proc.stdout[-800:]}"
+        )
     out = json.loads(proc.stdout)
     data = out.get("structured_output")
     if data is None:
