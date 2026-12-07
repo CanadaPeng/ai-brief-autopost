@@ -94,6 +94,33 @@ def load_photos(images_bytes):
     return photos
 
 
+def text_amount(img):
+    """Rough count of words printed on an image (needs the tesseract tool; 0 if missing)."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    if not shutil.which("tesseract"):
+        return 0
+    with tempfile.NamedTemporaryFile(suffix=".png") as f:
+        small = img.copy()
+        small.thumbnail((1200, 1200))
+        small.convert("L").save(f.name)
+        out = subprocess.run(["tesseract", f.name, "-", "--psm", "11"], capture_output=True, text=True).stdout
+    return sum(1 for w in out.split() if len(w) >= 3 and w.isalpha())
+
+
+def split_by_text(photos):
+    """(clean photos, text-heavy photos). Text-heavy = title cards / ads with big words,
+    which would clash with our headline on full-page slides."""
+    clean, texty = [], []
+    for p in photos:
+        (texty if text_amount(p) >= 4 else clean).append(p)
+    if texty:
+        print(f"[render] {len(texty)} text-heavy image(s) kept for the top-photo slides")
+    return clean, texty
+
+
 class PhotoPool:
     """A different-looking photo for each slide; reuses photos with a tighter crop if needed."""
 
@@ -269,14 +296,17 @@ def follow_slide(photo):
 
 def render_all(post, images_bytes, credit, source_label):
     """Return the 5 slides. images_bytes: list of photo bytes (may be empty)."""
-    photos = load_photos(images_bytes)
-    if not photos:
+    clean, texty = split_by_text(load_photos(images_bytes))
+    if not clean and not texty:
         credit = None
-    pool = PhotoPool(photos, post["headline"])
+    # Full-page slides only use photos without printed text (else a generated background).
+    full = PhotoPool(clean, post["headline"])
+    # Top-photo slides: text-heavy images first (like ad/promo images), then clean ones.
+    top = PhotoPool(texty + clean[2:] + clean[:2], post["headline"] + "-top")
     return [
-        cover(post, pool.get(0, W, H), credit),
-        summary_slide(post, pool.get(1, W, H)),
-        points_slide(post, pool.get(2, W, TOP_PHOTO_H)),
-        why_slide(post, pool.get(3, W, TOP_PHOTO_H), source_label),
-        follow_slide(pool.get(0, W, H)),
+        cover(post, full.get(0, W, H), credit),
+        summary_slide(post, full.get(1, W, H)),
+        points_slide(post, top.get(0, W, TOP_PHOTO_H)),
+        why_slide(post, top.get(1, W, TOP_PHOTO_H), source_label),
+        follow_slide(full.get(0, W, H)),
     ]
