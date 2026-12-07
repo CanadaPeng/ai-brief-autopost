@@ -33,10 +33,16 @@ Settings → Secrets and variables → Actions → **Variables** 에서 `AUTO_PU
 |---|---|
 | `IG_ACCESS_TOKEN` | 인스타 게시 토큰 |
 | `IG_USER_ID` | 인스타 계정 ID |
-| `ANTHROPIC_API_KEY` | Claude (기사 선택·문구 작성) |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude 구독으로 기사 선택·문구 작성 (PC 터미널에서 `claude setup-token` 실행 후 나온 값) |
+| `ANTHROPIC_API_KEY` | (선택) 구독 대신 유료 API 키를 쓸 때만 |
 | `IMAGE_REPO_TOKEN` | (호스팅 B안일 때만) |
 
 선택 Variable: `LLM_MODEL` (기본 `claude-opus-5-5`).
+
+### `CLAUDE_CODE_OAUTH_TOKEN` 만들기 (PC에서 1회)
+1. Claude Code 설치: `npm install -g @anthropic-ai/claude-code`
+2. `claude setup-token` 실행 → 브라우저에서 Claude 계정 로그인 → 터미널에 토큰이 표시됨 (약 1년 유효)
+3. 저장소 Settings → Secrets → Actions → New secret, 이름 `CLAUDE_CODE_OAUTH_TOKEN`에 붙여넣기
 
 ## 수동 실행
 - **Actions → Create post → Run workflow** : 지금 초안 만들기 (`publish_now` 체크 시 바로 게시)

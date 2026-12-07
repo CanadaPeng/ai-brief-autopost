@@ -1,5 +1,7 @@
 """Use Claude to pick today's story and write the card copy."""
 import json
+import os
+import subprocess
 
 import anthropic
 
@@ -36,6 +38,41 @@ POST_SCHEMA = {
 
 
 def _ask(prompt, schema, effort):
+    # Claude subscription (CLAUDE_CODE_OAUTH_TOKEN) -> run Claude Code CLI.
+    # Otherwise use the API key (ANTHROPIC_API_KEY) with the SDK.
+    if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and not os.getenv("ANTHROPIC_API_KEY"):
+        return _ask_cli(prompt, schema)
+    return _ask_api(prompt, schema, effort)
+
+
+def _ask_cli(prompt, schema):
+    cmd = [
+        "claude", "-p",
+        "--output-format", "json",
+        "--json-schema", json.dumps(schema),
+        "--system-prompt", SYSTEM,
+        "--tools", "",
+        "--model", config.LLM_MODEL,
+    ]
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
+    if proc.returncode != 0:
+        raise RuntimeError(f"claude CLI failed (exit {proc.returncode}): {proc.stderr[-500:]}")
+    out = json.loads(proc.stdout)
+    data = out.get("structured_output")
+    if data is None:
+        text = out.get("result") or ""
+        try:
+            data = json.loads(text[text.find("{"): text.rfind("}") + 1])
+        except ValueError:
+            raise RuntimeError(
+                f"claude CLI gave no JSON (reason={out.get('terminal_reason')}): {text[:300]}"
+            ) from None
+    u = out.get("usage", {})
+    print(f"[writer] tokens in={u.get('input_tokens')} out={u.get('output_tokens')} (subscription)")
+    return data
+
+
+def _ask_api(prompt, schema, effort):
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     resp = client.beta.messages.create(
         model=config.LLM_MODEL,
