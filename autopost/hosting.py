@@ -40,6 +40,18 @@ def _tmpfiles(path):
     return url.replace("http://", "https://").replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)
 
 
+def _uguu(path):
+    with open(path, "rb") as f:
+        r = requests.post(
+            "https://uguu.se/upload",
+            files={"files[]": (path.name, f, "image/jpeg")},
+            headers={"User-Agent": USER_AGENT},
+            timeout=60,
+        )
+    r.raise_for_status()
+    return r.json()["files"][0]["url"]
+
+
 def _reachable(url):
     try:
         r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
@@ -49,12 +61,13 @@ def _reachable(url):
 
 
 def upload(path):
-    for host in (_litterbox, _tmpfiles):
+    for host in (_litterbox, _uguu, _tmpfiles):
         try:
             url = host(path)
             if _reachable(url):
                 print(f"[hosting] {path.name} -> {host.__name__.strip('_')}")
                 return url
         except Exception as e:
-            print(f"[hosting] {host.__name__.strip('_')} failed: {type(e).__name__}")
+            code = getattr(getattr(e, "response", None), "status_code", "")
+            print(f"[hosting] {host.__name__.strip('_')} failed: {type(e).__name__} {code} {str(e)[:120]}")
     raise RuntimeError(f"Could not host {path.name}")
