@@ -52,25 +52,42 @@ def collect(seen_urls):
 
 
 def article(url):
-    """Return (plain text of the article, og:image url or None)."""
+    """Return (plain text of the article, list of image urls: og:image first)."""
     try:
         resp = _get(url)
         resp.raise_for_status()
     except Exception as e:
         print(f"[news] could not open article: {type(e).__name__}")
-        return "", None
+        return "", []
     soup = BeautifulSoup(resp.text, "html.parser")
-    image = None
+    images = []
     for key in ("og:image", "twitter:image"):
         tag = soup.find("meta", attrs={"property": key}) or soup.find("meta", attrs={"name": key})
         if tag and tag.get("content"):
-            image = urljoin(url, tag["content"])
+            images.append(urljoin(url, tag["content"]))
             break
     for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
         tag.decompose()
     body = soup.find("article") or soup.find("main") or soup.body or soup
+    for img in body.find_all("img"):
+        src = img.get("src") or img.get("data-src") or ""
+        if img.get("srcset"):
+            src = img["srcset"].split(",")[-1].strip().split(" ")[0]  # largest candidate
+        low = src.lower()
+        if not src or low.startswith("data:") or any(w in low for w in ("logo", "icon", "avatar", ".svg", ".gif")):
+            continue
+        try:
+            if int(img.get("width", "1000")) < 500:
+                continue
+        except ValueError:
+            pass
+        full = urljoin(url, src)
+        if full not in images:
+            images.append(full)
+        if len(images) >= 5:
+            break
     text = re.sub(r"\s+", " ", body.get_text(" ", strip=True))
-    return text[:12000], image
+    return text[:12000], images
 
 
 def download_image(url):

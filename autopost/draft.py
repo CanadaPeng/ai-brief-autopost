@@ -15,6 +15,9 @@ from . import config, news, render
 SAMPLE_POST = {
     "headline": "OpenAI Cuts API Prices By 50% For Developers",
     "category": "AI TOOLS | CODE",
+    "summary_title": "Building with AI just got cheaper",
+    "summary": "OpenAI halved prices on its most used API models today, "
+               "the biggest price cut since the API launched.",
     "points": [
         "New pricing halves the cost of the most used API models",
         "Change applies to all existing accounts starting today",
@@ -85,7 +88,10 @@ def main():
 
     if sample:
         item = {"source": "OpenAI", "official": True, "title": "sample", "url": "https://openai.com/news/"}
-        post, image_bytes = dict(SAMPLE_POST), None
+        post = dict(SAMPLE_POST)
+        # Placeholder photos for design checks only (never used for real posts).
+        urls = [f"https://picsum.photos/seed/aibrief{i}/1200/1500" for i in range(1, 5)]
+        images = [b for b in (news.download_image(u) for u in urls) if b]
     else:
         from . import writer
 
@@ -96,15 +102,18 @@ def main():
             return
         recent = [h["title"] for h in history[-20:]]
         item = writer.pick(candidates, recent)
-        text, og_image = news.article(item["url"])
+        text, image_urls = news.article(item["url"])
         post = writer.write(item, text)
-        # Copyright rule: only use the press image from official company sources.
-        image_bytes = news.download_image(og_image) if (item["official"] and og_image) else None
+        # Copyright rule: only use images published by the company itself (official sources).
+        images = []
+        if item["official"]:
+            images = [b for b in (news.download_image(u) for u in image_urls[:4]) if b]
 
-    credit = f"Image: {item['source']}" if image_bytes else None
-    slides = render.render_all(post, image_bytes, credit, f"{item['source']} · {news.domain(item['url'])}")
-    if not image_bytes:
-        credit = None
+    photos_used = len(render.load_photos(images))
+    credit = f"Image: {item['source']}" if (photos_used and not sample) else None
+    if sample and photos_used:
+        credit = "Image: placeholder"
+    slides = render.render_all(post, images, credit, f"{item['source']} · {news.domain(item['url'])}")
 
     now = datetime.now(timezone.utc)
     draft_id = f"{now:%Y%m%d-%H%M}-{slugify(post['headline'])}"
@@ -125,7 +134,7 @@ def main():
         "source": item["source"],
         "url": item["url"],
         "article_title": item["title"],
-        "image": "official press image" if image_bytes else "generated background",
+        "image": f"{photos_used} official image(s)" if photos_used else "generated background",
         "files": files,
         **post,
         "full_caption": build_caption(post, item, credit),

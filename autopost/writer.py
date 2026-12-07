@@ -27,12 +27,14 @@ POST_SCHEMA = {
     "properties": {
         "headline": {"type": "string"},
         "category": {"type": "string"},
+        "summary_title": {"type": "string"},
+        "summary": {"type": "string"},
         "points": {"type": "array", "items": {"type": "string"}},
         "why_it_matters": {"type": "string"},
         "caption": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["headline", "category", "points", "why_it_matters", "caption", "hashtags"],
+    "required": ["headline", "category", "summary_title", "summary", "points", "why_it_matters", "caption", "hashtags"],
     "additionalProperties": False,
 }
 
@@ -133,10 +135,12 @@ Rules:
 - headline: 6-8 words, max 48 characters, fact- or number-led hook, Title Case not required,
   no clickbait, no trailing period. Example style: "OpenAI Cuts GPT Prices By 50%".
 - category: 2 short uppercase tags joined by " | ", e.g. "AI TOOLS | CODE", "AI MODELS | OPEN SOURCE".
+- summary_title: max 45 characters, a short line that sets up the story (page 2 title).
+- summary: 1-2 short sentences, max 150 characters, what happened in plain words (page 2 text).
 - points: exactly 3 key facts, each max 85 characters, one line each, no numbering.
 - why_it_matters: 1-2 sentences, max 170 characters, for a non-expert.
 - caption: Instagram caption, max 900 characters: first line = hook, then the 3 facts as short
-  lines, then "Why it matters:" line, then "Source: {item['source']}". No hashtags in the caption.
+  lines, then "Why it matters:" followed by the exact why_it_matters text, then "Source: {item['source']}". No hashtags in the caption.
 - hashtags: 6-8 relevant hashtags, each starting with #."""
     post = _ask(prompt, POST_SCHEMA, "medium")
     post["points"] = post["points"][:3]

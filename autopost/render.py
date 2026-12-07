@@ -1,4 +1,12 @@
-"""Draw the 1080x1350 carousel slides with Pillow."""
+"""Draw the 1080x1350 carousel slides with Pillow.
+
+Slides:
+  1. Cover          - full photo, dark gradient from the bottom, category pill + big headline
+  2. Summary        - full photo, dark gradient, short title + 1-2 lines low on the page
+  3. Key points     - photo on top, 3 points below
+  4. Why it matters - photo on top, short explanation + source below
+  5. Follow         - account promo page (always last)
+"""
 import hashlib
 import io
 import math
@@ -10,8 +18,12 @@ from . import config
 
 W, H = config.W, config.H
 M = 72  # side margin
+TOP_PHOTO_H = 680  # photo height on slides 3-4
 WHITE = (255, 255, 255)
-SOFT = (210, 216, 228)
+SOFT = (205, 210, 222)
+MUTED = (150, 156, 170)
+PANEL = (10, 12, 20)
+TOTAL = 5
 
 
 def font(name, size):
@@ -33,8 +45,10 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def generated_background(seed_text):
-    """Abstract dark 'tech' background, unique per story. No copyright issues."""
+# ---------- backgrounds ----------
+
+def generated_background(seed_text, w=W, h=H):
+    """Abstract dark 'tech' background, unique per seed. No copyright issues."""
     rnd = random.Random(hashlib.md5(seed_text.encode()).hexdigest())
     palettes = [
         [(10, 14, 40), (34, 60, 160), (120, 70, 220)],
@@ -43,60 +57,87 @@ def generated_background(seed_text):
         [(8, 12, 24), (30, 80, 200), (60, 190, 255)],
     ]
     base, mid, glow = rnd.choice(palettes)
-    img = Image.new("RGB", (W, H), base)
-    layer = Image.new("RGB", (W, H), base)
+    img = Image.new("RGB", (w, h), base)
+    layer = Image.new("RGB", (w, h), base)
     d = ImageDraw.Draw(layer)
     for _ in range(5):
         r = rnd.randint(260, 620)
-        x, y = rnd.randint(-100, W + 100), rnd.randint(-100, int(H * 0.75))
+        x, y = rnd.randint(-100, w + 100), rnd.randint(-100, int(h * 0.8))
         d.ellipse([x - r, y - r, x + r, y + r], fill=rnd.choice([mid, glow]))
     layer = layer.filter(ImageFilter.GaussianBlur(160))
     img = Image.blend(img, layer, 0.85)
-    # subtle grid + nodes for a "network" feel
-    over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    over = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(over)
-    for x in range(0, W, 60):
-        od.line([(x, 0), (x, H)], fill=(255, 255, 255, 14))
-    for y in range(0, H, 60):
-        od.line([(0, y), (W, y)], fill=(255, 255, 255, 14))
-    pts = [(rnd.randint(0, W), rnd.randint(0, int(H * 0.7))) for _ in range(28)]
+    for x in range(0, w, 60):
+        od.line([(x, 0), (x, h)], fill=(255, 255, 255, 14))
+    for y in range(0, h, 60):
+        od.line([(0, y), (w, y)], fill=(255, 255, 255, 14))
+    pts = [(rnd.randint(0, w), rnd.randint(0, int(h * 0.8))) for _ in range(28)]
     for i, p in enumerate(pts):
         for q in pts[i + 1:]:
             if math.dist(p, q) < 230:
                 od.line([p, q], fill=(255, 255, 255, 40), width=2)
         od.ellipse([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5], fill=(255, 255, 255, 120))
-    img = Image.alpha_composite(img.convert("RGBA"), over)
-    return img.convert("RGB")
+    return Image.alpha_composite(img.convert("RGBA"), over).convert("RGB")
 
 
-def photo_background(image_bytes):
-    img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    if min(img.size) < 400:
-        raise ValueError("image too small")
-    return ImageOps.fit(img, (W, H), method=Image.LANCZOS, centering=(0.5, 0.4))
+def load_photos(images_bytes):
+    """Decode usable photos (big enough), keep order."""
+    photos = []
+    for b in images_bytes or []:
+        try:
+            img = Image.open(io.BytesIO(b)).convert("RGB")
+            if min(img.size) >= 500:
+                photos.append(img)
+        except Exception:
+            continue
+    return photos
 
 
-def bottom_gradient(img, start=0.35, max_alpha=245):
+class PhotoPool:
+    """A different-looking photo for each slide; reuses photos with a tighter crop if needed."""
+
+    def __init__(self, photos, seed):
+        self.photos, self.seed = photos, seed
+
+    def get(self, i, w, h):
+        if not self.photos:
+            return generated_background(f"{self.seed}-{i}", w, h)
+        img = self.photos[i % len(self.photos)]
+        rnd = i // len(self.photos)  # 0 on first use, then zoom in a bit more each reuse
+        if rnd:
+            zoom = 1 + 0.3 * rnd
+            zw, zh = int(img.width / zoom), int(img.height / zoom)
+            left = int((img.width - zw) * [0.5, 0.25, 0.75][i % 3])
+            top = int((img.height - zh) * 0.4)
+            img = img.crop((left, top, left + zw, top + zh))
+        return ImageOps.fit(img, (w, h), method=Image.LANCZOS, centering=(0.5, 0.4))
+
+
+def bottom_gradient(img, start=0.45, max_alpha=250):
     """Dark gradient fading up from the bottom so white text stays readable."""
-    grad = Image.new("L", (1, H), 0)
-    s = int(H * start)
-    for y in range(s, H):
-        t = (y - s) / (H - s)
-        grad.putpixel((0, y), int(max_alpha * (t ** 0.9)))
-    grad = grad.resize((W, H))
-    black = Image.new("RGB", (W, H), (0, 0, 0))
-    return Image.composite(black, img, grad)
+    w, h = img.size
+    grad = Image.new("L", (1, h), 0)
+    s = int(h * start)
+    for y in range(s, h):
+        t = (y - s) / (h - s)
+        grad.putpixel((0, y), int(max_alpha * min(1, t * 1.15) ** 1.1))
+    grad = grad.resize((w, h))
+    return Image.composite(Image.new("RGB", (w, h), PANEL), img, grad)
 
 
-def top_shade(img, height=260, max_alpha=150):
-    grad = Image.new("L", (1, H), 0)
-    for y in range(height):
+def top_shade(img, height=240, max_alpha=140):
+    w, h = img.size
+    grad = Image.new("L", (1, h), 0)
+    for y in range(min(height, h)):
         grad.putpixel((0, y), int(max_alpha * (1 - y / height)))
-    grad = grad.resize((W, H))
-    return Image.composite(Image.new("RGB", (W, H)), img, grad)
+    grad = grad.resize((w, h))
+    return Image.composite(Image.new("RGB", (w, h)), img, grad)
 
 
-def draw_header(d):
+# ---------- shared bits ----------
+
+def header(d):
     d.text((M, 64), "AI TREND", font=font("Inter-Bold.otf", 30), fill=WHITE)
     f = font("Inter-SemiBold.otf", 28)
     d.text((W - M - d.textlength(config.HANDLE, font=f), 66), config.HANDLE, font=f, fill=SOFT)
@@ -108,100 +149,134 @@ def pill(d, x, y, text):
     h = 54
     d.rounded_rectangle([x, y, x + tw + 48, y + h], radius=h // 2, fill=config.ACCENT)
     d.text((x + 24, y + h / 2), text, font=f, fill=WHITE, anchor="lm")
-    return h
 
 
-def cover(post, bg, credit=None):
-    img = top_shade(bottom_gradient(bg))
-    d = ImageDraw.Draw(img)
-    draw_header(d)
+def page_no(d, page):
+    f = font("Inter-Medium.otf", 24)
+    t = f"{page}/{TOTAL}"
+    d.text((W - M - d.textlength(t, font=f), H - 66), t, font=f, fill=MUTED)
 
-    size = 104
+
+def fit_lines(d, text, name, size, min_size, max_lines, max_w):
     while True:
-        f = font("InterDisplay-ExtraBold.otf", size)
-        lines = wrap(d, post["headline"], f, W - 2 * M)
-        if len(lines) <= 4 or size <= 72:
-            break
-        size -= 6
+        f = font(name, size)
+        lines = wrap(d, text, f, max_w)
+        if len(lines) <= max_lines or size <= min_size:
+            return f, lines, size
+        size -= 4
+
+
+# ---------- slides ----------
+
+def cover(post, photo, credit=None):
+    img = top_shade(bottom_gradient(photo, start=0.42))
+    d = ImageDraw.Draw(img)
+    header(d)
+    f, lines, size = fit_lines(d, post["headline"], "InterDisplay-ExtraBold.otf", 104, 72, 3, W - 2 * M)
     lh = int(size * 1.08)
-    footer_y = H - 70
-    text_bottom = footer_y - 50
-    y = text_bottom - lh * len(lines)
-    pill(d, M, y - 54 - 34, post["category"].upper())
+    footer_y = H - 66
+    y = footer_y - 50 - lh * len(lines)
+    pill(d, M, y - 54 - 30, post["category"].upper())
     for line in lines:
         d.text((M, y), line, font=f, fill=WHITE)
         y += lh
-
     small = font("Inter-Medium.otf", 24)
     if credit:
-        d.text((M, footer_y), credit, font=small, fill=(170, 176, 190))
+        d.text((M, footer_y), credit, font=small, fill=MUTED)
     swipe = "Swipe →"
     d.text((W - M - d.textlength(swipe, font=small), footer_y), swipe, font=small, fill=SOFT)
     return img
 
 
-def inner_bg(bg):
-    img = bg.filter(ImageFilter.GaussianBlur(40))
-    return Image.blend(img, Image.new("RGB", (W, H), (6, 8, 16)), 0.78)
-
-
-def points_slide(post, bg, page, total):
-    img = inner_bg(bg)
+def summary_slide(post, photo):
+    """Full photo, gradient, short title + 1-2 lines sitting low on the page."""
+    img = top_shade(bottom_gradient(photo, start=0.5))
     d = ImageDraw.Draw(img)
-    draw_header(d)
-    d.text((M, 230), "KEY POINTS", font=font("Inter-Bold.otf", 34), fill=config.ACCENT)
-    f = font("InterDisplay-Bold.otf", 52)
-    num = font("InterDisplay-ExtraBold.otf", 64)
-    y = 330
+    header(d)
+    tf, tlines, tsize = fit_lines(d, post["summary_title"], "InterDisplay-Bold.otf", 56, 44, 2, W - 2 * M)
+    bf = font("Inter-Medium.otf", 34)
+    blines = wrap(d, post["summary"], bf, W - 2 * M)[:3]
+    tlh = int(tsize * 1.15)
+    y = H - 120 - (len(tlines) * tlh + 22 + len(blines) * 48)
+    for line in tlines:
+        d.text((M, y), line, font=tf, fill=WHITE)
+        y += tlh
+    y += 22
+    for line in blines:
+        d.text((M, y), line, font=bf, fill=SOFT)
+        y += 48
+    page_no(d, 2)
+    return img
+
+
+def split_slide(photo):
+    """Photo on top that fades into the dark text panel below."""
+    img = Image.new("RGB", (W, H), PANEL)
+    img.paste(bottom_gradient(photo, start=0.5, max_alpha=255), (0, 0))
+    return top_shade(img, height=200, max_alpha=120)
+
+
+def points_slide(post, photo):
+    img = split_slide(photo)
+    d = ImageDraw.Draw(img)
+    header(d)
+    y = TOP_PHOTO_H + 10
+    d.text((M, y), "WHAT'S NEW", font=font("Inter-Bold.otf", 30), fill=config.ACCENT)
+    f = font("InterDisplay-Bold.otf", 42)
+    num = font("InterDisplay-ExtraBold.otf", 46)
+    y += 70
     for i, p in enumerate(post["points"], 1):
-        d.text((M, y - 6), f"{i}", font=num, fill=config.ACCENT)
-        lines = wrap(d, p, f, W - 2 * M - 90)
-        for line in lines:
-            d.text((M + 90, y), line, font=f, fill=WHITE)
-            y += 66
-        y += 60
-    footer(d, page, total)
+        d.text((M, y - 2), f"{i}", font=num, fill=config.ACCENT)
+        for line in wrap(d, p, f, W - 2 * M - 70)[:3]:
+            d.text((M + 70, y), line, font=f, fill=WHITE)
+            y += 54
+        y += 36
+    page_no(d, 3)
     return img
 
 
-def why_slide(post, bg, source, page, total):
-    img = inner_bg(bg)
+def why_slide(post, photo, source):
+    img = split_slide(photo)
     d = ImageDraw.Draw(img)
-    draw_header(d)
-    d.text((M, 230), "WHY IT MATTERS", font=font("Inter-Bold.otf", 34), fill=config.ACCENT)
-    f = font("InterDisplay-Bold.otf", 58)
-    y = 330
-    for line in wrap(d, post["why_it_matters"], f, W - 2 * M):
+    header(d)
+    y = TOP_PHOTO_H + 10
+    d.text((M, y), "WHY IT MATTERS", font=font("Inter-Bold.otf", 30), fill=config.ACCENT)
+    f, lines, size = fit_lines(d, post["why_it_matters"], "InterDisplay-Bold.otf", 48, 38, 5, W - 2 * M)
+    y += 70
+    for line in lines:
         d.text((M, y), line, font=f, fill=WHITE)
-        y += 74
-    s = font("Inter-Medium.otf", 30)
-    d.text((M, H - 300), f"Source: {source}", font=s, fill=SOFT)
-    d.line([(M, H - 240), (W - M, H - 240)], fill=(70, 74, 86), width=2)
-    d.text((M, H - 210), f"Follow {config.HANDLE}", font=font("Inter-Bold.otf", 36), fill=WHITE)
-    d.text((M, H - 160), "One card. One story. Zero noise.", font=s, fill=SOFT)
-    footer(d, page, total)
+        y += int(size * 1.25)
+    d.text((M, H - 66), f"Source: {source}", font=font("Inter-Medium.otf", 24), fill=MUTED)
+    page_no(d, 4)
     return img
 
 
-def footer(d, page, total):
-    f = font("Inter-Medium.otf", 24)
-    t = f"{page}/{total}"
-    d.text((W - M - d.textlength(t, font=f), H - 70), t, font=f, fill=(150, 156, 170))
+def follow_slide(photo):
+    """Account promo page, always the last slide."""
+    img = photo.filter(ImageFilter.GaussianBlur(28))
+    img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.72)
+    d = ImageDraw.Draw(img)
+    cy = H // 2
+    d.text((W / 2, cy - 90), "AI IN BRIEF", font=font("InterDisplay-ExtraBold.otf", 96), fill=WHITE, anchor="mm")
+    d.line([(W / 2 - 60, cy - 12), (W / 2 + 60, cy - 12)], fill=config.ACCENT, width=5)
+    d.text((W / 2, cy + 50), f"Follow {config.HANDLE}", font=font("Inter-Bold.otf", 40), fill=WHITE, anchor="mm")
+    sub = font("Inter-Medium.otf", 32)
+    d.text((W / 2, cy + 112), "Daily AI news, made simple.", font=sub, fill=SOFT, anchor="mm")
+    d.text((W / 2, cy + 158), "One card. One story. Zero noise.", font=sub, fill=SOFT, anchor="mm")
+    page_no(d, 5)
+    return img
 
 
-def render_all(post, image_bytes, credit, source_label):
-    """Return list of PIL images: cover, key points, why it matters."""
-    bg = None
-    if image_bytes:
-        try:
-            bg = photo_background(image_bytes)
-        except Exception as e:
-            print(f"[render] photo unusable ({e}); using generated background")
-            credit = None
-    if bg is None:
-        bg = generated_background(post["headline"])
+def render_all(post, images_bytes, credit, source_label):
+    """Return the 5 slides. images_bytes: list of photo bytes (may be empty)."""
+    photos = load_photos(images_bytes)
+    if not photos:
+        credit = None
+    pool = PhotoPool(photos, post["headline"])
     return [
-        cover(post, bg, credit),
-        points_slide(post, bg, 2, 3),
-        why_slide(post, bg, source_label, 3, 3),
+        cover(post, pool.get(0, W, H), credit),
+        summary_slide(post, pool.get(1, W, H)),
+        points_slide(post, pool.get(2, W, TOP_PHOTO_H)),
+        why_slide(post, pool.get(3, W, TOP_PHOTO_H), source_label),
+        follow_slide(pool.get(0, W, H)),
     ]
