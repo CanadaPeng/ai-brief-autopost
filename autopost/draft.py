@@ -82,6 +82,22 @@ def write_review(folder, meta):
     (folder / "review.md").write_text("\n".join(lines) + "\n")
 
 
+def official_images(item, image_urls, links):
+    """Copyright rule: only images published by the company itself.
+    Official article -> its own images. News-outlet article -> images from the
+    company announcement it links to (if any). Returns (list of bytes, credit name)."""
+    if item["official"]:
+        imgs = [b for b in (news.download_image(u) for u in image_urls[:4]) if b]
+        return imgs, item["source"]
+    for link in links:
+        _, urls, _ = news.article(link)
+        imgs = [b for b in (news.download_image(u) for u in urls[:4]) if b]
+        if render.load_photos(imgs):
+            print(f"[draft] using images from official page {news.domain(link)}")
+            return imgs, news.domain(link)
+    return [], None
+
+
 def main():
     sample = "--sample" in sys.argv
     history = load_history()
@@ -102,17 +118,14 @@ def main():
             return
         recent = [h["title"] for h in history[-20:]]
         item = writer.pick(candidates, recent)
-        text, image_urls = news.article(item["url"])
+        text, image_urls, links = news.article(item["url"])
         post = writer.write(item, text)
-        # Copyright rule: only use images published by the company itself (official sources).
-        images = []
-        if item["official"]:
-            images = [b for b in (news.download_image(u) for u in image_urls[:4]) if b]
+        images, image_source = official_images(item, image_urls, links)
 
     photos_used = len(render.load_photos(images))
-    credit = f"Image: {item['source']}" if (photos_used and not sample) else None
-    if sample and photos_used:
-        credit = "Image: placeholder"
+    if sample:
+        image_source = "placeholder"
+    credit = f"Image: {image_source}" if photos_used else None
     slides = render.render_all(post, images, credit, f"{item['source']} · {news.domain(item['url'])}")
 
     now = datetime.now(timezone.utc)
@@ -134,7 +147,7 @@ def main():
         "source": item["source"],
         "url": item["url"],
         "article_title": item["title"],
-        "image": f"{photos_used} official image(s)" if photos_used else "generated background",
+        "image": f"{photos_used} image(s) from {image_source}" if photos_used else "generated background",
         "files": files,
         **post,
         "full_caption": build_caption(post, item, credit),

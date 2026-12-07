@@ -27,6 +27,15 @@ FEEDS = [
     {"name": "The Verge", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "official": False},
 ]
 
+# Company/press sites whose own images we may use (with credit). When a news-outlet
+# article links to the company's own announcement, the card uses images from there.
+OFFICIAL_DOMAINS = [
+    "openai.com", "anthropic.com", "blog.google", "deepmind.google", "google.com",
+    "nvidia.com", "microsoft.com", "huggingface.co", "aws.amazon.com", "aboutamazon.com",
+    "meta.com", "about.fb.com", "apple.com", "blog.youtube", "x.ai", "mistral.ai",
+    "samsung.com", "adobe.com", "amd.com", "intel.com", "ibm.com", "salesforce.com",
+]
+
 # Only consider articles newer than this many hours.
 MAX_AGE_HOURS = int(os.getenv("MAX_AGE_HOURS", "48"))
 

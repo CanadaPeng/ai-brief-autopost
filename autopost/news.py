@@ -52,13 +52,13 @@ def collect(seen_urls):
 
 
 def article(url):
-    """Return (plain text of the article, list of image urls: og:image first)."""
+    """Return (article text, image urls with og:image first, links to official pages)."""
     try:
         resp = _get(url)
         resp.raise_for_status()
     except Exception as e:
         print(f"[news] could not open article: {type(e).__name__}")
-        return "", []
+        return "", [], []
     soup = BeautifulSoup(resp.text, "html.parser")
     images = []
     for key in ("og:image", "twitter:image"):
@@ -87,7 +87,22 @@ def article(url):
         if len(images) >= 5:
             break
     text = re.sub(r"\s+", " ", body.get_text(" ", strip=True))
-    return text[:12000], images
+    return text[:12000], images, official_links(body, url)
+
+
+def is_official(url):
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    return any(host == d or host.endswith("." + d) for d in config.OFFICIAL_DOMAINS)
+
+
+def official_links(body, base):
+    """Links inside the article that point to a company's own announcement page."""
+    out = []
+    for a in body.find_all("a", href=True):
+        href = urljoin(base, a["href"]).split("#")[0]
+        if is_official(href) and urlparse(href).path.strip("/") and href not in out:
+            out.append(href)
+    return out[:3]
 
 
 def download_image(url):
