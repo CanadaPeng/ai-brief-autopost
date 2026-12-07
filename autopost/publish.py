@@ -33,7 +33,7 @@ def main():
         print(f"Already published: {meta.get('permalink')}")
         return
 
-    urls = [hosting.upload(folder / name) for name in meta["files"]]
+    urls = [hosting.public_url(draft_id, folder / name) for name in meta["files"]]
     media_id, link = ig.publish_carousel(urls, meta["full_caption"])
 
     meta.update(status="published", media_id=media_id, permalink=link,

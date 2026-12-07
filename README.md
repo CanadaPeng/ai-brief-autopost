@@ -13,10 +13,11 @@ AI 뉴스 1개를 골라 영어 카드 3장(표지 / 핵심 3줄 / Why it matter
 - 회사 **공식** 기사일 때만 그 회사의 대표(보도용) 이미지를 쓰고 `Image: 회사명`을 표기합니다.
 - 언론사 기사(TechCrunch 등)의 사진은 **절대 쓰지 않고**, 자동 생성한 추상 배경을 씁니다.
 
-### 이미지 호스팅 (저장소가 private인 이유로)
-인스타 API는 파일 업로드가 아니라 **공개 URL**만 받습니다. 이 저장소는 비공개라 파일 URL이 외부에서 열리지 않으므로,
-게시 직전 카드를 **1시간 뒤 자동 삭제되는 임시 호스팅**(litterbox.catbox.moe, 실패 시 tmpfiles.org)에 올리고
-그 URL을 인스타에 넘깁니다. 인스타는 게시할 때 이미지를 복사해 가므로 1시간이면 충분하고, 추가 계정이나 키가 필요 없습니다.
+### 이미지 호스팅 (둘 중 하나 필요)
+인스타 API는 파일 업로드가 아니라 **공개 이미지 URL**만 받습니다. 이 저장소가 비공개면 카드 URL이 외부에서 열리지 않습니다.
+- **A. 이 저장소를 공개로 전환** (추가 설정 없음) – 카드를 `raw.githubusercontent.com`에서 바로 제공. Secrets는 공개 저장소에서도 노출되지 않습니다.
+- **B. 이미지 전용 공개 저장소 추가** – 이 저장소는 비공개 유지. 공개 저장소(예: `ai-brief-cards`)를 만들고
+  Variable `IMAGE_REPO`=`계정/ai-brief-cards`, Secret `IMAGE_REPO_TOKEN`(그 저장소만 Contents 읽기/쓰기 권한의 fine-grained 토큰) 추가.
 
 ## 검토 모드 (기본값)
 - 매일 **08:00, 19:00 (KST)** 에 초안을 만들고, 저장소에 `[검토] 헤드라인` 이슈가 열립니다.
@@ -33,6 +34,7 @@ Settings → Secrets and variables → Actions → **Variables** 에서 `AUTO_PU
 | `IG_ACCESS_TOKEN` | 인스타 게시 토큰 |
 | `IG_USER_ID` | 인스타 계정 ID |
 | `ANTHROPIC_API_KEY` | Claude (기사 선택·문구 작성) |
+| `IMAGE_REPO_TOKEN` | (호스팅 B안일 때만) |
 
 선택 Variable: `LLM_MODEL` (기본 `claude-opus-5-5`).
 

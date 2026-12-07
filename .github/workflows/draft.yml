@@ -58,6 +58,9 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMAGE_REPO: ${{ vars.IMAGE_REPO }}
+          IMAGE_REPO_TOKEN: ${{ secrets.IMAGE_REPO_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python -m autopost.publish "${{ steps.draft.outputs.draft_id }}"
           git add drafts data

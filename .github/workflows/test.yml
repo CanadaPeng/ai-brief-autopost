@@ -31,7 +31,18 @@ jobs:
         run: python -m autopost.publish --check
 
       - name: Check image hosting
-        run: python -c "from pathlib import Path; from autopost import hosting; print(hosting.upload(Path('drafts/sample/1.jpg')))"
+        env:
+          IMAGE_REPO: ${{ vars.IMAGE_REPO }}
+          IMAGE_REPO_TOKEN: ${{ secrets.IMAGE_REPO_TOKEN }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          if [ -n "$IMAGE_REPO" ]; then
+            python -c "from pathlib import Path; from autopost import hosting; hosting.public_url('test', Path('drafts/sample/1.jpg'))"
+          elif [ "$REPO_PRIVATE" = "true" ]; then
+            echo "::warning::Image hosting not set up: make this repo public or set IMAGE_REPO (see README)."
+          else
+            echo "Repo is public: cards will be served from raw.githubusercontent.com"
+          fi
 
       - name: Make a real draft (no posting)
         env:
