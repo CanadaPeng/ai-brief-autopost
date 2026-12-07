@@ -54,7 +54,10 @@ def _ask_cli(prompt, schema):
         "--tools", "",
         "--model", config.LLM_MODEL,
     ]
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
+    env = dict(os.environ)
+    # setup-token output often wraps across lines; remove any whitespace from the copy.
+    env["CLAUDE_CODE_OAUTH_TOKEN"] = "".join(env["CLAUDE_CODE_OAUTH_TOKEN"].split())
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
     if proc.returncode != 0:
         raise RuntimeError(
             f"claude CLI failed (exit {proc.returncode}): {proc.stderr[-400:]} {proc.stdout[-800:]}"
