@@ -111,7 +111,9 @@ def pick(candidates, recent_titles):
         "Pick the ONE article that makes the best single-story card today: real news (launch, "
         "release, research result, funding, policy), interesting to a broad global audience, "
         "with a concrete fact or number. Skip tutorials, event recaps, customer stories and "
-        "anything that repeats a recently posted story. Prefer official sources when equal.\n\n"
+        "anything that repeats a recently posted story. Strongly prefer official company sources "
+        "(their own product/promo images can go on the cards); pick a news-outlet story only if it "
+        "is clearly much bigger news.\n\n"
         "Recently posted (do not repeat):\n- " + "\n- ".join(recent_titles or ["(none)"]) +
         "\n\nCandidates:\n" + "\n".join(lines)
     )
