@@ -1,0 +1,77 @@
+# Makes a new card post on a schedule.
+# Review mode (default): saves the draft and opens a GitHub issue for approval.
+# Auto mode: set repository variable AUTO_PUBLISH=true to post right away.
+name: Create post
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 08:00 KST
+    - cron: "0 10 * * *"   # 19:00 KST
+  workflow_dispatch:
+    inputs:
+      publish_now:
+        description: "Post to Instagram immediately (skip review)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Create draft
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python -m autopost.draft
+
+      - name: Save draft to repo
+        if: steps.draft.outputs.draft_id
+        run: |
+          git config user.name "ai-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts data
+          git commit -m "Draft: ${{ steps.draft.outputs.draft_id }}"
+          git pull --rebase --quiet
+          git push
+
+      - name: Publish now (auto mode)
+        id: publish
+        if: steps.draft.outputs.draft_id && (vars.AUTO_PUBLISH == 'true' || inputs.publish_now)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python -m autopost.publish "${{ steps.draft.outputs.draft_id }}"
+          git add drafts data
+          git commit -m "Published: ${{ steps.draft.outputs.draft_id }}"
+          git pull --rebase --quiet
+          git push
+
+      - name: Open review issue (review mode)
+        if: steps.draft.outputs.draft_id && steps.publish.conclusion == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ steps.draft.outputs.draft_id }}
+        run: |
+          gh label create draft --color BFD4F2 --force >/dev/null
+          gh label create approved --color 0E8A16 --description "Post this draft to Instagram" --force >/dev/null
+          headline=$(python -c "import json,os; print(json.load(open(f'drafts/{os.environ[\"DRAFT_ID\"]}/post.json'))['headline'])")
+          gh issue create --title "[검토] $headline" --label draft --body-file "drafts/$DRAFT_ID/review.md"

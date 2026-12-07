@@ -1,1 +1,56 @@
 # ai-brief-autopost
+
+Instagram **@ai.in.brief** ("AI News Daily Brief") 카드뉴스 자동 업로드.
+AI 뉴스 1개를 골라 영어 카드 3장(표지 / 핵심 3줄 / Why it matters)을 만들고 인스타에 캐러셀로 올립니다.
+
+## 동작 방식
+1. **뉴스 수집** – 공식 블로그(OpenAI, Google, DeepMind, NVIDIA, Microsoft, Hugging Face, AWS)와 TechCrunch, The Verge의 RSS (`autopost/config.py`)
+2. **기사 선택 + 문구 작성** – Claude가 오늘의 기사 1개를 고르고 헤드라인·카테고리·핵심 3줄·캡션·해시태그 작성
+3. **카드 생성** – 1080x1350, 사진 + 하단 어두운 그라데이션 + 흰색 굵은 헤드라인, 상단 `AI TREND`, 카테고리 필
+4. **게시** – Instagram 콘텐츠 게시 API로 캐러셀 업로드
+
+### 이미지 저작권 규칙
+- 회사 **공식** 기사일 때만 그 회사의 대표(보도용) 이미지를 쓰고 `Image: 회사명`을 표기합니다.
+- 언론사 기사(TechCrunch 등)의 사진은 **절대 쓰지 않고**, 자동 생성한 추상 배경을 씁니다.
+
+### 이미지 호스팅 (저장소가 private인 이유로)
+인스타 API는 파일 업로드가 아니라 **공개 URL**만 받습니다. 이 저장소는 비공개라 파일 URL이 외부에서 열리지 않으므로,
+게시 직전 카드를 **1시간 뒤 자동 삭제되는 임시 호스팅**(litterbox.catbox.moe, 실패 시 tmpfiles.org)에 올리고
+그 URL을 인스타에 넘깁니다. 인스타는 게시할 때 이미지를 복사해 가므로 1시간이면 충분하고, 추가 계정이나 키가 필요 없습니다.
+
+## 검토 모드 (기본값)
+- 매일 **08:00, 19:00 (KST)** 에 초안을 만들고, 저장소에 `[검토] 헤드라인` 이슈가 열립니다.
+- 이슈에 **`approved` 라벨**을 붙이면 바로 인스타에 게시되고 이슈가 닫힙니다.
+- 마음에 안 들면 이슈를 그냥 닫으면 됩니다.
+
+## 자동 모드로 전환
+Settings → Secrets and variables → Actions → **Variables** 에서 `AUTO_PUBLISH` = `true` 추가.
+(되돌리려면 삭제하거나 `false`)
+
+## 필요한 Secrets
+| 이름 | 용도 |
+|---|---|
+| `IG_ACCESS_TOKEN` | 인스타 게시 토큰 |
+| `IG_USER_ID` | 인스타 계정 ID |
+| `ANTHROPIC_API_KEY` | Claude (기사 선택·문구 작성) |
+
+선택 Variable: `LLM_MODEL` (기본 `claude-opus-5-5`).
+
+## 수동 실행
+- **Actions → Create post → Run workflow** : 지금 초안 만들기 (`publish_now` 체크 시 바로 게시)
+- **Actions → Test setup → Run workflow** : 샘플 카드, 인스타 로그인, 호스팅을 게시 없이 점검
+- 로컬 디자인 확인: `pip install -r requirements.txt && python -m autopost.draft --sample` → `drafts/sample/`
+
+## 구성
+```
+autopost/config.py     설정 (피드, 브랜드, 모델)
+autopost/news.py       RSS 수집, 기사 본문/공식 이미지
+autopost/writer.py     Claude로 기사 선택 + 문구 작성
+autopost/render.py     카드 이미지
+autopost/hosting.py    임시 공개 URL
+autopost/instagram.py  인스타 캐러셀 게시
+autopost/draft.py      초안 생성 (drafts/<id>/)
+autopost/publish.py    초안 게시
+data/history.json      중복 방지 기록
+```
+폰트: Inter (SIL OFL 1.1, `assets/fonts/OFL.txt`)

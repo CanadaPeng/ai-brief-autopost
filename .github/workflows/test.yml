@@ -1,0 +1,47 @@
+# Safe test run: renders a sample, checks the Instagram login and (if the key is set)
+# makes a real draft. Nothing is posted and nothing is committed.
+name: Test setup
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Render sample cards
+        run: python -m autopost.draft --sample
+
+      - name: Check Instagram login
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python -m autopost.publish --check
+
+      - name: Check image hosting
+        run: python -c "from pathlib import Path; from autopost import hosting; print(hosting.upload(Path('drafts/sample/1.jpg')))"
+
+      - name: Make a real draft (no posting)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "ANTHROPIC_API_KEY not set yet - skipping"; exit 0; fi
+          python -m autopost.draft
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: drafts/
