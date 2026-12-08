@@ -108,7 +108,7 @@ def official_images(item, image_urls, links, want=4):
             break
     if images:
         print(f"[draft] {len(images)} image(s) from {', '.join(credit_from)}")
-    return images, (", ".join(dict.fromkeys(credit_from)) or None)
+    return images, (credit_from[0] if credit_from else None)  # short credit: main source
 
 
 def main():
