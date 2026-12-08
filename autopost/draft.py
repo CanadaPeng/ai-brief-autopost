@@ -82,20 +82,33 @@ def write_review(folder, meta):
     (folder / "review.md").write_text("\n".join(lines) + "\n")
 
 
-def official_images(item, image_urls, links):
+def official_images(item, image_urls, links, want=4):
     """Copyright rule: only images published by the company itself.
-    Official article -> its own images. News-outlet article -> images from the
-    company announcement it links to (if any). Returns (list of bytes, credit name)."""
-    if item["official"]:
-        imgs = [b for b in (news.download_image(u) for u in image_urls[:4]) if b]
-        return imgs, item["source"]
+    Official article -> its own images. News-outlet article -> images from the company
+    announcement pages it links to. Gathers up to `want` usable photos from several pages.
+    Returns (list of bytes, credit name)."""
+    pages = [(item["url"], image_urls, links)] if item["official"] else []
     for link in links:
         _, urls, _ = news.article(link)
-        imgs = [b for b in (news.download_image(u) for u in urls[:4]) if b]
-        if render.load_photos(imgs):
-            print(f"[draft] using images from official page {news.domain(link)}")
-            return imgs, news.domain(link)
-    return [], None
+        pages.append((link, urls, []))
+    images, seen, credit_from = [], set(), []
+    for page, urls, _ in pages:
+        got = 0
+        for u in urls[:6]:
+            if u in seen or len(images) >= want:
+                continue
+            seen.add(u)
+            b = news.download_image(u)
+            if b and render.load_photos([b]):
+                images.append(b)
+                got += 1
+        if got:
+            credit_from.append(item["source"] if page == item["url"] else news.domain(page))
+        if len(images) >= want:
+            break
+    if images:
+        print(f"[draft] {len(images)} image(s) from {', '.join(credit_from)}")
+    return images, (", ".join(dict.fromkeys(credit_from)) or None)
 
 
 def main():
