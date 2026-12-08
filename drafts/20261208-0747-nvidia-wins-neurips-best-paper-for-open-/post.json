@@ -1,0 +1,38 @@
+{
+  "id": "20261208-0747-nvidia-wins-neurips-best-paper-for-open-",
+  "created_utc": "2026-12-08T07:47:18+00:00",
+  "status": "draft",
+  "source": "NVIDIA",
+  "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+  "article_title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+  "image": "4 image(s) from NVIDIA",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "NVIDIA Wins NeurIPS Best Paper for Open Models",
+  "category": "AI RESEARCH | OPEN SOURCE",
+  "summary_title": "What NVIDIA brought to NeurIPS",
+  "summary": "NVIDIA is showing new open models for agents, robots and climate science at NeurIPS, plus over 150 papers, talks and workshops.",
+  "points": [
+    "Nemotron-Cascade, a 14B open reasoning model, won a NeurIPS best paper award",
+    "Nemotron-Labs-Sigma writes 16+ tokens per pass, which speeds up AI agents",
+    "STRATA simulates Earth's atmosphere at about 5 km using about 50x less energy"
+  ],
+  "why_it_matters": "Open models let researchers download, own and adapt powerful AI for their own fields, from faster agents and safer robots to cheaper climate simulation.",
+  "caption": "NVIDIA won a NeurIPS best paper award and is bringing a stack of open models to the conference.\n\nNemotron-Cascade, a 14B open reasoning model, won a NeurIPS best paper award. It beats its teacher, DeepSeek-R1-0528, on coding benchmarks.\nNemotron-Labs-Sigma writes text in blocks, producing 16+ tokens per pass on math and coding.\nSTRATA simulates Earth's atmosphere at about 5 km resolution using about 50x less energy.\n\nWhy it matters: Open models let researchers download, own and adapt powerful AI for their own fields, from faster agents and safer robots to cheaper climate simulation.\n\nSource: NVIDIA",
+  "hashtags": [
+    "#AI",
+    "#NVIDIA",
+    "#NeurIPS",
+    "#OpenSourceAI",
+    "#MachineLearning",
+    "#AIAgents",
+    "#Robotics",
+    "#ClimateTech"
+  ],
+  "full_caption": "NVIDIA won a NeurIPS best paper award and is bringing a stack of open models to the conference.\n\nNemotron-Cascade, a 14B open reasoning model, won a NeurIPS best paper award. It beats its teacher, DeepSeek-R1-0528, on coding benchmarks.\nNemotron-Labs-Sigma writes text in blocks, producing 16+ tokens per pass on math and coding.\nSTRATA simulates Earth's atmosphere at about 5 km resolution using about 50x less energy.\n\nWhy it matters: Open models let researchers download, own and adapt powerful AI for their own fields, from faster agents and safer robots to cheaper climate simulation.\n\nSource: NVIDIA\n\nFull story: blogs.nvidia.com\nImage: NVIDIA\n\n#AI #NVIDIA #NeurIPS #OpenSourceAI #MachineLearning #AIAgents #Robotics #ClimateTech"
+}

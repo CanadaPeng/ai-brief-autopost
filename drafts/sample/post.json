@@ -1,0 +1,34 @@
+{
+  "id": "sample",
+  "created_utc": "2026-12-08T07:46:47+00:00",
+  "status": "draft",
+  "source": "OpenAI",
+  "url": "https://openai.com/news/",
+  "article_title": "sample",
+  "image": "4 image(s) from placeholder",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "OpenAI Cuts API Prices By 50% For Developers",
+  "category": "AI TOOLS | CODE",
+  "summary_title": "Building with AI just got cheaper",
+  "summary": "OpenAI halved prices on its most used API models today, the biggest price cut since the API launched.",
+  "points": [
+    "New pricing halves the cost of the most used API models",
+    "Change applies to all existing accounts starting today",
+    "Batch requests get an extra 25% discount on top"
+  ],
+  "why_it_matters": "Cheaper AI means more apps can afford to add smart features, and small teams can now compete with big companies.",
+  "caption": "OpenAI Cuts API Prices By 50%\n\n(sample caption)",
+  "hashtags": [
+    "#AI",
+    "#OpenAI",
+    "#AINews",
+    "#Tech"
+  ],
+  "full_caption": "OpenAI Cuts API Prices By 50%\n\n(sample caption)\n\nFull story: openai.com\nImage: placeholder\n\n#AI #OpenAI #AINews #Tech"
+}
