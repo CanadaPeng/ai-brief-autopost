@@ -33,7 +33,8 @@ OFFICIAL_DOMAINS = [
     "openai.com", "anthropic.com", "blog.google", "deepmind.google", "google.com",
     "nvidia.com", "microsoft.com", "huggingface.co", "aws.amazon.com", "aboutamazon.com",
     "meta.com", "about.fb.com", "apple.com", "blog.youtube", "x.ai", "mistral.ai",
-    "samsung.com", "adobe.com", "amd.com", "intel.com", "ibm.com", "salesforce.com",
+    "samsung.com", "adobe.com", "notion.com", "linuxfoundation.org", "github.blog",
+    "blogs.nvidia.com", "news.microsoft.com", "about.google", "perplexity.ai", "cohere.com", "amd.com", "intel.com", "ibm.com", "salesforce.com",
 ]
 
 # Only consider articles newer than this many hours.
