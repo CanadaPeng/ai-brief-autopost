@@ -97,11 +97,13 @@ def is_official(url):
 
 def official_links(body, base):
     """Links inside the article that point to a company's own announcement page."""
-    out = []
+    out, domains = [], set()
     for a in body.find_all("a", href=True):
+        domains.add(domain(urljoin(base, a["href"])))
         href = urljoin(base, a["href"]).split("#")[0]
         if is_official(href) and urlparse(href).path.strip("/") and href not in out:
             out.append(href)
+    print(f"[news] official links: {len(out)}; linked sites: {sorted(d for d in domains if d)[:25]}")
     return out[:3]
 
 

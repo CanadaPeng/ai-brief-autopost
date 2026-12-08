@@ -128,24 +128,44 @@ def split_by_text(photos):
     return clean, texty
 
 
-class PhotoPool:
-    """A different-looking photo for each slide; reuses photos with a tighter crop if needed."""
+MAX_USES = 2  # each photo may appear on at most 2 slides
 
-    def __init__(self, photos, seed):
-        self.photos, self.seed = photos, seed
 
-    def get(self, i, w, h):
-        if not self.photos:
-            return generated_background(f"{self.seed}-{i}", w, h)
-        img = self.photos[i % len(self.photos)]
-        rnd = i // len(self.photos)  # 0 on first use, then zoom in a bit more each reuse
-        if rnd:
-            zoom = 1 + 0.3 * rnd
-            zw, zh = int(img.width / zoom), int(img.height / zoom)
-            left = int((img.width - zw) * [0.5, 0.25, 0.75][i % 3])
-            top = int((img.height - zh) * 0.4)
-            img = img.crop((left, top, left + zw, top + zh))
-        return ImageOps.fit(img, (w, h), method=Image.LANCZOS, centering=(0.5, 0.4))
+def fit_photo(img, w, h, use):
+    """First use: normal crop. Second use: a tighter, shifted crop so it looks different."""
+    if use:
+        zw, zh = int(img.width / 1.35), int(img.height / 1.35)
+        left, top = int((img.width - zw) * 0.7), int((img.height - zh) * 0.35)
+        img = img.crop((left, top, left + zw, top + zh))
+    return ImageOps.fit(img, (w, h), method=Image.LANCZOS, centering=(0.5, 0.4))
+
+
+def assign_photos(clean, texty):
+    """Pick a photo index for each of the 4 story slides.
+    slots: cover(full), summary(full), points(top), why(top).
+    Full-page slides only take clean photos. A photo is used at most MAX_USES times
+    and never on two slides in a row. None = use a generated background."""
+    photos = clean + texty
+    full_ok = list(range(len(clean)))
+    top_ok = list(range(len(clean), len(photos))) + full_ok[2:] + full_ok[:2]
+    uses = [0] * len(photos)
+    picks, prev = [], None
+    for allowed in (full_ok, full_ok, top_ok, top_ok):
+        choice = None
+        for want in range(MAX_USES):  # prefer unused photos, then a 2nd use
+            for i in allowed:
+                if uses[i] == want and i != prev:
+                    choice = i
+                    break
+            if choice is not None:
+                break
+        if choice is not None:
+            picks.append((choice, uses[choice]))
+            uses[choice] += 1
+        else:
+            picks.append(None)
+        prev = choice
+    return photos, picks
 
 
 def bottom_gradient(img, start=0.45, max_alpha=250):
@@ -306,14 +326,19 @@ def render_all(post, images_bytes, credit, source_label):
     clean, texty = split_by_text(load_photos(images_bytes))
     if not clean and not texty:
         credit = None
-    # Full-page slides only use photos without printed text (else a generated background).
-    full = PhotoPool(clean, post["headline"])
-    # Top-photo slides: text-heavy images first (like ad/promo images), then clean ones.
-    top = PhotoPool(texty + clean[2:] + clean[:2], post["headline"] + "-top")
+    photos, picks = assign_photos(clean, texty)
+    sizes = [(W, H), (W, H), (W, TOP_PHOTO_H), (W, TOP_PHOTO_H)]
+    bgs = []
+    for n, (pick, (w, h)) in enumerate(zip(picks, sizes)):
+        if pick is None:
+            bgs.append(generated_background(f"{post['headline']}-{n}", w, h))
+        else:
+            bgs.append(fit_photo(photos[pick[0]], w, h, pick[1]))
+    print(f"[render] slide photos: {[p[0] if p else 'generated' for p in picks]}")
     return [
-        cover(post, full.get(0, W, H), credit),
-        summary_slide(post, full.get(1, W, H)),
-        points_slide(post, top.get(0, W, TOP_PHOTO_H)),
-        why_slide(post, top.get(1, W, TOP_PHOTO_H), source_label),
-        follow_slide(full.get(0, W, H)),
+        cover(post, bgs[0], credit),
+        summary_slide(post, bgs[1]),
+        points_slide(post, bgs[2]),
+        why_slide(post, bgs[3], source_label),
+        follow_slide(generated_background("ai-in-brief-follow")),  # same brand page every time
     ]

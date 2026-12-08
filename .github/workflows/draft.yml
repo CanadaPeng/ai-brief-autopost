@@ -5,8 +5,8 @@ name: Create post
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 08:00 KST
-    - cron: "0 10 * * *"   # 19:00 KST
+    - cron: "17 23 * * *"  # 08:17 KST (GitHub drops more runs at :00)
+    - cron: "17 10 * * *"  # 19:17 KST
   workflow_dispatch:
     inputs:
       publish_now:
