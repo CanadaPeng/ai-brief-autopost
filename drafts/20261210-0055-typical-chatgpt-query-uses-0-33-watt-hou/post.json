@@ -1,0 +1,38 @@
+{
+  "id": "20261210-0055-typical-chatgpt-query-uses-0-33-watt-hou",
+  "created_utc": "2026-12-10T00:55:33+00:00",
+  "status": "draft",
+  "source": "OpenAI",
+  "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+  "article_title": "How much water and electricity does AI use?",
+  "image": "4 image(s) from OpenAI",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "Typical ChatGPT Query Uses 0.33 Watt-Hours",
+  "category": "AI ENERGY | CLIMATE",
+  "summary_title": "OpenAI measures AI's water and power use",
+  "summary": "OpenAI estimated the water, electricity and emissions per ChatGPT and Codex query, using real July 2026 data center records.",
+  "points": [
+    "Median query: 0.33 Wh of electricity, about what a TV uses in 15 seconds",
+    "Median data center water: 0.002 ml, a drop about the size of a sesame seed",
+    "Average electricity per query fell 27% and water 49% from March to July"
+  ],
+  "why_it_matters": "Early estimates of AI's footprint varied wildly. Real measured numbers help people judge AI's impact, though training and OpenAI's total footprint aren't included.",
+  "caption": "How much water and power does one ChatGPT query really use? OpenAI measured it.\n\nMedian query: 0.33 Wh of electricity, about what a TV uses in 15 seconds\nMedian data center water: 0.002 ml, a drop about the size of a sesame seed\nAverage electricity per query fell 27% and water 49% from March to July\n\nThe study used real requests from July 2026 and covers just over a quarter of OpenAI's inference capacity. Big jobs like heavy coding tasks use far more than the median: the average query uses 2.9 Wh.\n\nWhy it matters: Early estimates of AI's footprint varied wildly. Real measured numbers help people judge AI's impact, though training and OpenAI's total footprint aren't included.\n\nSource: OpenAI",
+  "hashtags": [
+    "#AI",
+    "#OpenAI",
+    "#ChatGPT",
+    "#Codex",
+    "#DataCenters",
+    "#Sustainability",
+    "#AIEnergy",
+    "#TechNews"
+  ],
+  "full_caption": "How much water and power does one ChatGPT query really use? OpenAI measured it.\n\nMedian query: 0.33 Wh of electricity, about what a TV uses in 15 seconds\nMedian data center water: 0.002 ml, a drop about the size of a sesame seed\nAverage electricity per query fell 27% and water 49% from March to July\n\nThe study used real requests from July 2026 and covers just over a quarter of OpenAI's inference capacity. Big jobs like heavy coding tasks use far more than the median: the average query uses 2.9 Wh.\n\nWhy it matters: Early estimates of AI's footprint varied wildly. Real measured numbers help people judge AI's impact, though training and OpenAI's total footprint aren't included.\n\nSource: OpenAI\n\nFull story: openai.com\nImage: OpenAI\n\n#AI #OpenAI #ChatGPT #Codex #DataCenters #Sustainability #AIEnergy #TechNews"
+}
