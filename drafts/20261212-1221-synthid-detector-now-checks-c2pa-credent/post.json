@@ -1,0 +1,38 @@
+{
+  "id": "20261212-1221-synthid-detector-now-checks-c2pa-credent",
+  "created_utc": "2026-12-12T12:21:36+00:00",
+  "status": "draft",
+  "source": "Google",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+  "article_title": "New updates to SynthID Detector",
+  "image": "2 image(s) from Google",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "SynthID Detector Now Checks C2PA Credentials",
+  "category": "AI SAFETY | DETECTION",
+  "summary_title": "Google expands its AI content checker",
+  "summary": "SynthID Detector now checks images, video and audio for both SynthID watermarks and C2PA Content Credentials.",
+  "points": [
+    "Scans uploaded images, video and audio for C2PA Content Credentials",
+    "Reads SynthID watermarks from Google, OpenAI, NVIDIA, Kakao, Apple and HeyGen",
+    "Google Cloud's Verify AI API is now generally available for images"
+  ],
+  "why_it_matters": "Checking whether an image, video or audio clip was made with AI gets easier when several signals can be checked in one place.",
+  "caption": "Google's SynthID Detector can now check C2PA Content Credentials too.\n\n- Scans uploaded images, video and audio for C2PA Content Credentials\n- Reads SynthID watermarks from Google, OpenAI, NVIDIA, Kakao, Apple and HeyGen\n- Google Cloud's Verify AI API is now generally available for images\n\nWhy it matters: Checking whether an image, video or audio clip was made with AI gets easier when several signals can be checked in one place.\n\nSource: Google",
+  "hashtags": [
+    "#AI",
+    "#SynthID",
+    "#C2PA",
+    "#Deepfakes",
+    "#AIDetection",
+    "#GoogleAI",
+    "#ContentCredentials",
+    "#AINews"
+  ],
+  "full_caption": "Google's SynthID Detector can now check C2PA Content Credentials too.\n\n- Scans uploaded images, video and audio for C2PA Content Credentials\n- Reads SynthID watermarks from Google, OpenAI, NVIDIA, Kakao, Apple and HeyGen\n- Google Cloud's Verify AI API is now generally available for images\n\nWhy it matters: Checking whether an image, video or audio clip was made with AI gets easier when several signals can be checked in one place.\n\nSource: Google\n\nFull story: blog.google\nImage: Google\n\n#AI #SynthID #C2PA #Deepfakes #AIDetection #GoogleAI #ContentCredentials #AINews"
+}
