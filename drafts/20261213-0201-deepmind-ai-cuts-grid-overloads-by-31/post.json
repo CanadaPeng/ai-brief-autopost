@@ -1,0 +1,37 @@
+{
+  "id": "20261213-0201-deepmind-ai-cuts-grid-overloads-by-31",
+  "created_utc": "2026-12-13T02:01:21+00:00",
+  "status": "draft",
+  "source": "Google DeepMind",
+  "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+  "article_title": "Easing power grid congestion",
+  "image": "3 image(s) from Google DeepMind",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "DeepMind AI Cuts Grid Overloads By 31%",
+  "category": "AI RESEARCH | ENERGY",
+  "summary_title": "Two AI models to reroute power on the grid",
+  "summary": "Google DeepMind unveiled CANOS-PST and CANOS-Switch, models that find ways to route power around grid bottlenecks in milliseconds.",
+  "points": [
+    "CANOS-PST cut overloads 31%, like a classic optimizer but 100-1,000x faster",
+    "CANOS-Switch cut overloads 21%, over double a fast approximate solver's 10%",
+    "U.S. congestion costs topped $17 billion in 2025; Europe's hit about €8.9B in 2024"
+  ],
+  "why_it_matters": "Congestion costs end up on power bills. Faster rerouting could cut costs and help new solar and wind connect, though the models still need expert testing before use.",
+  "caption": "Google DeepMind's new AI models find ways around power grid bottlenecks in milliseconds.\n\nCANOS-PST cut overloads 31%, like a classic optimizer but 100-1,000x faster\nCANOS-Switch cut overloads 21%, over double a fast approximate solver's 10%\nU.S. congestion costs topped $17 billion in 2025; Europe's hit about €8.9B in 2024\n\nThe results come from simulations of realistic networks. The models are not yet used in live grid operations.\n\nWhy it matters: Congestion costs end up on power bills. Faster rerouting could cut costs and help new solar and wind connect, though the models still need expert testing before use.\n\nSource: Google DeepMind",
+  "hashtags": [
+    "#AI",
+    "#GoogleDeepMind",
+    "#PowerGrid",
+    "#Energy",
+    "#MachineLearning",
+    "#CleanEnergy",
+    "#AINews"
+  ],
+  "full_caption": "Google DeepMind's new AI models find ways around power grid bottlenecks in milliseconds.\n\nCANOS-PST cut overloads 31%, like a classic optimizer but 100-1,000x faster\nCANOS-Switch cut overloads 21%, over double a fast approximate solver's 10%\nU.S. congestion costs topped $17 billion in 2025; Europe's hit about €8.9B in 2024\n\nThe results come from simulations of realistic networks. The models are not yet used in live grid operations.\n\nWhy it matters: Congestion costs end up on power bills. Faster rerouting could cut costs and help new solar and wind connect, though the models still need expert testing before use.\n\nSource: Google DeepMind\n\nFull story: deepmind.google\nImage: Google DeepMind\n\n#AI #GoogleDeepMind #PowerGrid #Energy #MachineLearning #CleanEnergy #AINews"
+}
