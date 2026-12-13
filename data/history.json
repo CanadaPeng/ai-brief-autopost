@@ -52,5 +52,11 @@
     "title": "DeepMind AI Cuts Grid Overloads By 31%",
     "id": "20261213-0201-deepmind-ai-cuts-grid-overloads-by-31",
     "status": "draft"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+    "title": "AWS Previews Claude Managed Agents On Bedrock",
+    "id": "20261213-1001-aws-previews-claude-managed-agents-on-be",
+    "status": "draft"
   }
 ]

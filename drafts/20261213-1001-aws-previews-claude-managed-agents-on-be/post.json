@@ -1,0 +1,38 @@
+{
+  "id": "20261213-1001-aws-previews-claude-managed-agents-on-be",
+  "created_utc": "2026-12-13T10:01:14+00:00",
+  "status": "draft",
+  "source": "AWS",
+  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+  "article_title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+  "image": "4 image(s) from AWS",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "AWS Previews Claude Managed Agents On Bedrock",
+  "category": "AI AGENTS | CLOUD",
+  "summary_title": "AWS now runs the agent loop for you",
+  "summary": "AWS launched a preview of Claude Managed Agents for Amazon Bedrock, a managed service for long-running autonomous AI agents.",
+  "points": [
+    "AWS runs the agent loop and session state; tools run in an environment you control",
+    "A coordinator agent can call up to 20 other agents in a single session",
+    "Uses IAM roles instead of API keys; model usage is billed to your AWS account"
+  ],
+  "why_it_matters": "Teams can skip building their own agent infrastructure and run AI agents inside the AWS security and billing setup they already use.",
+  "caption": "AWS now offers Claude Managed Agents on Amazon Bedrock, in preview.\n\n- AWS runs the agent loop and session state; tools run in an environment you control\n- A coordinator agent can call up to 20 other agents in a single session\n- Uses IAM roles instead of API keys; model usage is billed to your AWS account\n\nWhy it matters: Teams can skip building their own agent infrastructure and run AI agents inside the AWS security and billing setup they already use.\n\nSource: AWS",
+  "hashtags": [
+    "#AI",
+    "#AIAgents",
+    "#Claude",
+    "#Anthropic",
+    "#AWS",
+    "#AmazonBedrock",
+    "#CloudComputing",
+    "#AINews"
+  ],
+  "full_caption": "AWS now offers Claude Managed Agents on Amazon Bedrock, in preview.\n\n- AWS runs the agent loop and session state; tools run in an environment you control\n- A coordinator agent can call up to 20 other agents in a single session\n- Uses IAM roles instead of API keys; model usage is billed to your AWS account\n\nWhy it matters: Teams can skip building their own agent infrastructure and run AI agents inside the AWS security and billing setup they already use.\n\nSource: AWS\n\nFull story: aws.amazon.com\nImage: AWS\n\n#AI #AIAgents #Claude #Anthropic #AWS #AmazonBedrock #CloudComputing #AINews"
+}
