@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p stock
-          for p in 1579621970795-87facc2f976d 1607863680198-23d4b2565df0 1633158829875-e5316a358c6f; do
+          for p in 1604594849809-dfedbc827105 1768839721719-c5ed97c1fd58 1633158829585-23ba8f7c8caf; do
             curl -sSL -o "stock/$p.jpg" "https://images.unsplash.com/photo-$p?fm=jpg&q=85&w=1600"
             file "stock/$p.jpg"
           done
