@@ -13,9 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p stock
-          for id in 3GUW88tRmv8 AsxOJcsaR4g RP8QTc-8O8c vhSz50AaFAs; do
-            curl -sSL -o "stock/$id.jpg" "https://unsplash.com/photos/$id/download?force=true&w=1600"
-            file "stock/$id.jpg"
+          for p in 1555618254-84e2cf498b01 1762968274962-20c12e6e8ecd 1796016651474-c35ea9f6bcf3 1614730321146-b6fa6a46bcb4; do
+            curl -sSL -o "stock/$p.jpg" "https://images.unsplash.com/photo-$p?fm=jpg&q=85&w=1600"
+            file "stock/$p.jpg"
           done
           git config user.name "ai-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
