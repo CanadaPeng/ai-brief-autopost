@@ -1,0 +1,22 @@
+# Temporary: download free Unsplash photos for the Korean sample (this branch only).
+name: Fetch stock photos
+on:
+  push:
+    branches: ["claude/ko-stock-sample-*"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: "!contains(github.event.head_commit.message, '[photos]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p stock
+          for id in 3GUW88tRmv8 AsxOJcsaR4g RP8QTc-8O8c vhSz50AaFAs; do
+            curl -sSL -o "stock/$id.jpg" "https://unsplash.com/photos/$id/download?force=true&w=1600"
+            file "stock/$id.jpg"
+          done
+          git config user.name "ai-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock && git commit -m "Add stock photos [photos]" && git push
