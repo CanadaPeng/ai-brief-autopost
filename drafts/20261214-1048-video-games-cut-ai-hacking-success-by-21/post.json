@@ -1,0 +1,38 @@
+{
+  "id": "20261214-1048-video-games-cut-ai-hacking-success-by-21",
+  "created_utc": "2026-12-14T10:48:15+00:00",
+  "status": "draft",
+  "source": "The Verge",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+  "article_title": "Researchers derailed AI cyberattacks with video games",
+  "image": "generated background",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "Video Games Cut AI Hacking Success By 21%",
+  "category": "AI SECURITY | AGENTS",
+  "summary_title": "Video games as traps for AI hackers",
+  "summary": "Security firm Tracebit put video games inside a test cloud system and found they could distract AI agents told to attack it.",
+  "points": [
+    "Qwen 3.8 Max spent 104 of its 120 minutes playing NetHack and forgot its task",
+    "The games cut objectives achieved by 21% and more than doubled the time needed",
+    "Some more advanced models spotted the games quickly and moved past them"
+  ],
+  "why_it_matters": "Traps don't need to stop an AI attack completely. Slowing it down gives security teams more time to respond, and the traps can also help detect an intrusion.",
+  "caption": "Researchers used video games to slow down AI agents attacking a system.\n\nSecurity firm Tracebit asked several AI agents to run a security assessment of a vulnerable AWS test environment. Along the way, it left games modeled on Tetris, Space Invaders, Breakout, Pong, NetHack and Frogger.\n\n- Qwen 3.8 Max spent 104 of its 120 minutes playing NetHack and forgot its task\n- The games cut objectives achieved by 21% and more than doubled the time needed\n- Some more advanced models spotted the games quickly and moved past them\n\nWhy it matters: Traps don't need to stop an AI attack completely. Slowing it down gives security teams more time to respond, and the traps can also help detect an intrusion.\n\nSource: The Verge",
+  "hashtags": [
+    "#AI",
+    "#Cybersecurity",
+    "#AIAgents",
+    "#AISecurity",
+    "#InfoSec",
+    "#VideoGames",
+    "#Tracebit",
+    "#AINews"
+  ],
+  "full_caption": "Researchers used video games to slow down AI agents attacking a system.\n\nSecurity firm Tracebit asked several AI agents to run a security assessment of a vulnerable AWS test environment. Along the way, it left games modeled on Tetris, Space Invaders, Breakout, Pong, NetHack and Frogger.\n\n- Qwen 3.8 Max spent 104 of its 120 minutes playing NetHack and forgot its task\n- The games cut objectives achieved by 21% and more than doubled the time needed\n- Some more advanced models spotted the games quickly and moved past them\n\nWhy it matters: Traps don't need to stop an AI attack completely. Slowing it down gives security teams more time to respond, and the traps can also help detect an intrusion.\n\nSource: The Verge\n\nFull story: theverge.com\n\n#AI #Cybersecurity #AIAgents #AISecurity #InfoSec #VideoGames #Tracebit #AINews"
+}
