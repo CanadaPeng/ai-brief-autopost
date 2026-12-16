@@ -1,0 +1,38 @@
+{
+  "id": "20261216-0445-google-s-lyria-4-edits-songs-section-by-",
+  "created_utc": "2026-12-16T04:45:56+00:00",
+  "status": "draft",
+  "source": "Google DeepMind",
+  "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+  "article_title": "Lyria 4: Evolving music generation into co-production",
+  "image": "2 image(s) from Google DeepMind",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "Google's Lyria 4 Edits Songs Section By Section",
+  "category": "AI MODELS | MUSIC",
+  "summary_title": "DeepMind's new model acts like a co-producer",
+  "summary": "Google DeepMind released Lyria 4, a music model that builds songs around your recordings and edits parts without starting over.",
+  "points": [
+    "Plans a timestamped song outline first; tracks run 45 seconds to five minutes",
+    "Rewrite one section, swap instrument stems, or flip a track into a new genre",
+    "Every generated or edited track carries an imperceptible SynthID watermark"
+  ],
+  "why_it_matters": "Musicians can fix one part of a song with AI instead of regenerating the whole thing, so it works more like a studio tool than a one-shot clip maker.",
+  "caption": "Google DeepMind's Lyria 4 lets you edit an AI song one section at a time.\n\nIt plans a timestamped song outline first. Tracks run from 45 seconds to five minutes.\nYou can rewrite one section, swap instrument stems, or flip a track into a new genre.\nEvery generated or edited track carries an imperceptible SynthID watermark.\n\nIt can also build a song around your own recordings, like a drum beat, guitar loop or hummed melody. It's rolling out in Google Flow Music, the Gemini API, Google AI Studio and the Gemini app for eligible Google AI Ultra subscribers.\n\nWhy it matters: Musicians can fix one part of a song with AI instead of regenerating the whole thing, so it works more like a studio tool than a one-shot clip maker.\n\nSource: Google DeepMind",
+  "hashtags": [
+    "#AI",
+    "#GoogleDeepMind",
+    "#Lyria4",
+    "#AIMusic",
+    "#MusicProduction",
+    "#GenerativeAI",
+    "#Gemini",
+    "#AINews"
+  ],
+  "full_caption": "Google DeepMind's Lyria 4 lets you edit an AI song one section at a time.\n\nIt plans a timestamped song outline first. Tracks run from 45 seconds to five minutes.\nYou can rewrite one section, swap instrument stems, or flip a track into a new genre.\nEvery generated or edited track carries an imperceptible SynthID watermark.\n\nIt can also build a song around your own recordings, like a drum beat, guitar loop or hummed melody. It's rolling out in Google Flow Music, the Gemini API, Google AI Studio and the Gemini app for eligible Google AI Ultra subscribers.\n\nWhy it matters: Musicians can fix one part of a song with AI instead of regenerating the whole thing, so it works more like a studio tool than a one-shot clip maker.\n\nSource: Google DeepMind\n\nFull story: deepmind.google\nImage: Google DeepMind\n\n#AI #GoogleDeepMind #Lyria4 #AIMusic #MusicProduction #GenerativeAI #Gemini #AINews"
+}
