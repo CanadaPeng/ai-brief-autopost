@@ -1,0 +1,38 @@
+{
+  "id": "20261216-1013-google-releases-gemini-decision-2-at-0-1",
+  "created_utc": "2026-12-16T10:13:52+00:00",
+  "status": "draft",
+  "source": "Google DeepMind",
+  "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+  "article_title": "Gemini Decision 2: A frontier decision model",
+  "image": "2 image(s) from Google DeepMind",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "Google Releases Gemini Decision 2 at $0.10",
+  "category": "AI MODELS | GOOGLE",
+  "summary_title": "Google's new model scores, not writes",
+  "summary": "Google DeepMind released Gemini Decision 2, a model that returns probability scores for set questions instead of writing text.",
+  "points": [
+    "Ties for top spot on Artificial Analysis Decision Index with a score of 79",
+    "API latency of 120-170 ms; handles text, images, audio, video and PDFs",
+    "Costs $0.10 per 1M input tokens, $0 for output; same price as version 1"
+  ],
+  "why_it_matters": "Apps can check, sort or rate documents, calls and videos in milliseconds for a low fixed cost. Google already uses it for YouTube and Shopping.",
+  "caption": "Google DeepMind released Gemini Decision 2, a model that answers questions with scores instead of writing text.\n\nTies for top spot on Artificial Analysis Decision Index with a score of 79\nAPI latency of 120-170 ms; handles text, images, audio, video and PDFs\nCosts $0.10 per 1M input tokens, $0 for output; same price as version 1\n\nWhy it matters: Apps can check, sort or rate documents, calls and videos in milliseconds for a low fixed cost. Google already uses it for YouTube and Shopping.\n\nSource: Google DeepMind",
+  "hashtags": [
+    "#AI",
+    "#ArtificialIntelligence",
+    "#GoogleDeepMind",
+    "#Gemini",
+    "#AIModels",
+    "#MultimodalAI",
+    "#AINews",
+    "#Developers"
+  ],
+  "full_caption": "Google DeepMind released Gemini Decision 2, a model that answers questions with scores instead of writing text.\n\nTies for top spot on Artificial Analysis Decision Index with a score of 79\nAPI latency of 120-170 ms; handles text, images, audio, video and PDFs\nCosts $0.10 per 1M input tokens, $0 for output; same price as version 1\n\nWhy it matters: Apps can check, sort or rate documents, calls and videos in milliseconds for a low fixed cost. Google already uses it for YouTube and Shopping.\n\nSource: Google DeepMind\n\nFull story: deepmind.google\nImage: Google DeepMind\n\n#AI #ArtificialIntelligence #GoogleDeepMind #Gemini #AIModels #MultimodalAI #AINews #Developers"
+}
