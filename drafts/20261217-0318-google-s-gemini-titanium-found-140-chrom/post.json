@@ -1,0 +1,38 @@
+{
+  "id": "20261217-0318-google-s-gemini-titanium-found-140-chrom",
+  "created_utc": "2026-12-17T03:18:17+00:00",
+  "status": "draft",
+  "source": "Google",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "article_title": "Advancing frontier cyber defense with Gemini Titanium",
+  "image": "4 image(s) from Google",
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "headline": "Google's Gemini Titanium Found 140 Chrome Bugs",
+  "category": "AI MODELS | CYBERSECURITY",
+  "summary_title": "Google launches a cyber defense AI model",
+  "summary": "Google DeepMind unveiled Gemini Titanium, a cybersecurity model available only to vetted partners via its new Fairwind Beacon tier.",
+  "points": [
+    "Found 5x more verified Chrome vulnerabilities than rival models, incl. 140 new ones",
+    "Five researchers and groups found 100+ zero-days in 48 hours of early testing",
+    "Wiz: it found a critical cloud bypass in 15 min; 370+ prior agent-hours found none"
+  ],
+  "why_it_matters": "Attackers are already using AI to automate hacks. Tools like this could help defenders find and fix flaws first, which is why Google limits who can use it.",
+  "caption": "Google's new AI model found 140 unknown security flaws in Chrome's code.\n\nFound 5x more verified Chrome vulnerabilities than rival models, incl. 140 new ones\nFive researchers and groups found 100+ zero-days in 48 hours of early testing\nWiz: it found a critical cloud bypass in 15 min; 370+ prior agent-hours found none\n\nWhy it matters: Attackers are already using AI to automate hacks. Tools like this could help defenders find and fix flaws first, which is why Google limits who can use it.\n\nSource: Google",
+  "hashtags": [
+    "#AI",
+    "#Cybersecurity",
+    "#Gemini",
+    "#GoogleDeepMind",
+    "#InfoSec",
+    "#ZeroDay",
+    "#AINews",
+    "#CyberDefense"
+  ],
+  "full_caption": "Google's new AI model found 140 unknown security flaws in Chrome's code.\n\nFound 5x more verified Chrome vulnerabilities than rival models, incl. 140 new ones\nFive researchers and groups found 100+ zero-days in 48 hours of early testing\nWiz: it found a critical cloud bypass in 15 min; 370+ prior agent-hours found none\n\nWhy it matters: Attackers are already using AI to automate hacks. Tools like this could help defenders find and fix flaws first, which is why Google limits who can use it.\n\nSource: Google\n\nFull story: blog.google\nImage: Google\n\n#AI #Cybersecurity #Gemini #GoogleDeepMind #InfoSec #ZeroDay #AINews #CyberDefense"
+}
